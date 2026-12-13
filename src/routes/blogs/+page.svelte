@@ -1,45 +1,77 @@
 <script lang="ts">
-    import BlogCard from "$lib/components/BlogCard.svelte";
+    import { formatDate } from "$lib/utils/blog";
+    import Seo from "$lib/components/Seo.svelte";
     import type { PageData } from "./$types";
 
     export let data: PageData;
 </script>
 
-<svelte:head>
-    <title>Blog</title>
-    <meta name="description" content="My blog posts" />
-</svelte:head>
+<Seo title="Writing · Prem Mankar" description="Notes and articles by Prem Mankar on Go and backend systems." />
 
-<!-- Full page wrapper with grid background -->
-<div
-    class="relative min-h-screen py-20 px-6 bg-white dark:bg-[#111111] dark:text-white transition-colors duration-300 overflow-hidden"
->
-    <!-- Grid background (full height, behind content) -->
-    <div
-        class="absolute inset-0 grid grid-cols-12 gap-2 opacity-10 pointer-events-none z-0"
-    >
-        {#each Array(12) as _, i}
-            <div class="h-full border-r border-current"></div>
-        {/each}
-    </div>
+<section class="wrap">
+    <h1 class="page-title">Writing</h1>
+    <p class="intro">
+        Notes on Go and backend systems. For longer write-ups of production systems, see <a href="/work">Work</a>.
+    </p>
 
-    <!-- Main content, above grid -->
-    <div class="relative z-10 max-w-4xl mx-auto">
-        <h1 class="text-4xl font-bold text-center mb-12">Blogs</h1>
-
-        {#if data.posts.length > 0}
-            <div class="grid gap-10">
-                {#each data.posts as post}
-                    <!-- Wrapped to isolate BlogCard from grid background -->
-                    <div class="relative z-10">
-                        <BlogCard {post} />
+    {#if data.posts.length > 0}
+        <ul class="posts">
+            {#each data.posts as post}
+                <li>
+                    <span class="meta">{formatDate(post.date)}</span>
+                    <div>
+                        <a href={`/blogs/${post.slug}`} class="title">{post.title}</a>
+                        <p class="desc">{post.description}</p>
                     </div>
-                {/each}
-            </div>
-        {:else}
-            <p class="text-center text-gray-600 dark:text-gray-400">
-                No blog posts yet.
-            </p>
-        {/if}
-    </div>
-</div>
+                </li>
+            {/each}
+        </ul>
+    {:else}
+        <p class="intro">Nothing published yet.</p>
+    {/if}
+</section>
+
+<style>
+    .page-title {
+        font-size: 1.8rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .intro {
+        color: var(--muted);
+        margin: 0 0 2.5rem;
+    }
+
+    .posts {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .posts li {
+        display: grid;
+        grid-template-columns: 9.5rem 1fr;
+        gap: 1rem;
+        align-items: baseline;
+    }
+
+    .title {
+        font-family: var(--font-ui);
+        font-weight: 600;
+    }
+
+    .desc {
+        margin: 0.3rem 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+    }
+
+    @media (max-width: 560px) {
+        .posts li {
+            grid-template-columns: 1fr;
+            gap: 0.2rem;
+        }
+    }
+</style>

@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   darkMode: 'class',
   content: [
     "./src/**/*.{html,js,svelte,ts}"
@@ -10,7 +10,6 @@ export default {
   },
   plugins: [
       require("tailwindcss-animate"),
-      require('@tailwindcss/line-clamp'),
   ],
 }
 

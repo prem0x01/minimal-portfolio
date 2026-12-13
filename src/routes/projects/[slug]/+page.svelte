@@ -1,42 +1,39 @@
 <script lang="ts">
-    import { page } from "$app/stores";
-    import { error } from "@sveltejs/kit";
-    import projects from "$lib/data/projects.json";
+  import Seo from "$lib/components/Seo.svelte";
+  import type { PageData } from "./$types";
 
-    const slug = $page.params.slug;
-    const project = projects.find((p) => p.slug === slug);
-
-    if (!project) throw error(404, "Project not found");
+  export let data: PageData;
 </script>
 
-<section class="py-16 px-6 bg-white dark:bg-[#111111] mx-auto">
-    <h1 class="text-4xl text-black dark:text-white font-bold mb-4">
-        {project.title}
-    </h1>
-    <img
-        src={project.image}
-        alt={project.title}
-        class="w-full h-auto mb-6 max-w-4xl rounded shadow-lg"
-    />
-    <p class="mb-4 text-lg text-gray-700 item-center dark:text-gray-300">
-        {project.description}
-    </p>
+<Seo title={`${data.item.title}: ${data.item.tagline} · Prem Mankar`} description={data.item.summary} type="article" />
 
-    <div class="flex flex-wrap gap-2 mb-6">
-        {#each project.tags as tag}
-            <span class="bg-black/80 text-white text-sm px-3 py-1 rounded-full"
-                >{tag}</span
-            >
-        {/each}
-    </div>
+<article class="wrap">
+  <p class="meta">Open source · {data.item.year} · {data.item.tags.join(" · ")}</p>
+  <h1 class="title">{data.item.title}: {data.item.tagline}</h1>
+  <p class="links">
+    <a href={data.item.repo} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+  </p>
+  <div class="prose-body">
+    {@html data.html}
+  </div>
+  <p class="back"><a href="/work">← All work</a></p>
+</article>
 
-    {#if project.link}
-        <a
-            href={project.link}
-            target="_blank"
-            class="inline-block bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition"
-        >
-            View Project
-        </a>
-    {/if}
-</section>
+<style>
+  .title {
+    font-size: 1.9rem;
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  .links {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+  }
+
+  .back {
+    margin-top: 3rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+  }
+</style>

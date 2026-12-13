@@ -4,11 +4,8 @@
     import Footer from "$lib/components/Footer.svelte";
 </script>
 
-<div class="min-h-screen flex flex-col">
-    <Header />
-    <main class="flex-1 pt-16">
-        <slot />
-    </main>
-    <Footer />
-</div>
-
+<Header />
+<main>
+    <slot />
+</main>
+<Footer />

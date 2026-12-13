@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-vercel';
+import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex } from 'mdsvex';
 
@@ -12,7 +12,8 @@ const config = {
 		})
 	],
 	kit: {
-		adapter: adapter()
+		// Every page is prerendered to plain HTML, so any static host can serve the site.
+		adapter: adapter({ pages: 'build', assets: 'build', fallback: undefined, precompress: false, strict: true })
 	}
 };
 

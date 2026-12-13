@@ -1,117 +1,126 @@
 <script>
-  let name = '';
-  let email = '';
-  let message = '';
-  let showPopup = false;
+  const endpoint = "https://formsubmit.co/f205c4c12cc1593baddb68a52d666ae9";
+
+  let name = "";
+  let email = "";
+  let message = "";
+  let status = "idle";
 
   async function handleSubmit(event) {
     event.preventDefault();
-
-    const form = event.target;
-
+    status = "sending";
     try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form)
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: new FormData(event.target)
       });
-
-      if (response.ok) {
-        showPopup = true;
-        // Clear form fields
-        name = '';
-        email = '';
-        message = '';
-
-        setTimeout(() => {
-          showPopup = false;
-        }, 15000);
-      } else {
-        alert('Oops! Something went wrong. Please try again.');
-      }
-    } catch (error) {
-      alert('Network error. Please check your connection and try again.');
+      if (!response.ok) throw new Error(String(response.status));
+      status = "sent";
+      name = "";
+      email = "";
+      message = "";
+    } catch (e) {
+      status = "error";
     }
   }
 </script>
 
-{#if showPopup}
-  <div class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-xl relative max-w-md w-full m-4">
-      <button 
-        on:click={() => showPopup = false}
-        class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-      >
-        ✕
-      </button>
-      <div class="text-center">
-        <img 
-          src="/assets/dance.gif" 
-          alt="Success"
-          class="w-24 h-24 mx-auto mb-4"
-        />
-        <h3 class="text-xl font-bold text-black dark:text-white mb-2">Message Sent!</h3>
-        <p class="text-gray-600 dark:text-gray-400">Thank you for reaching out. I'll get back to you soon!</p>
-      </div>
-    </div>
-  </div>
-{/if}
+<section class="wrap">
+  <h1 class="page-title">Contact</h1>
+  <p class="intro">
+    The fastest way to reach me is email: <a href="mailto:mankars130@gmail.com">mankars130@gmail.com</a>.
+    You can also leave a message here.
+  </p>
 
-<section id="contact" class="relative min-h-screen py-20 px-6 bg-white dark:bg-[#111111] text-black dark:text-white transition-colors duration-500 overflow-hidden">
-  <!-- Grid Background -->
-  <div class="absolute inset-0 grid grid-cols-12 gap-2 opacity-10 pointer-events-none z-0">
-    {#each Array(12) as _, i}
-      <div class="h-full border-r border-current"></div>
-    {/each}
-  </div>
+  <form action={endpoint} method="POST" on:submit={handleSubmit}>
+    <input type="hidden" name="_captcha" value="false" />
 
-  <!-- Contact Content -->
-  <div class="relative z-10 max-w-3xl mx-auto text-center">
-    <h2 class="text-4xl md:text-5xl font-bold mb-4">Let's Talk</h2>
-    <p class="text-gray-600 dark:text-gray-400 mb-10">Got a question, opportunity or just want to say hi? Drop a message below!</p>
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" bind:value={name} required />
 
-    <form
-      action="https://formsubmit.co/f205c4c12cc1593baddb68a52d666ae9"
-      method="POST"
-      on:submit={handleSubmit}
-      class="space-y-6 text-middle"
-    >
-             <input type="hidden" name="_captcha" value="false" />
-      <label for="name" class="block font-semibold mb-1">Name</label>
-      <input
-        id="name"
-        name="name"
-        type="text"
-        bind:value={name}
-        required
-        class="w-full p-3 rounded border border-black dark:border-white bg-white dark:bg-[#1a1a1a] text-black dark:text-white"
-      />
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" bind:value={email} required />
 
-      <label for="email" class="block font-semibold mb-1">Email</label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        bind:value={email}
-        required
-        class="w-full p-3 rounded border border-black dark:border-white bg-white dark:bg-[#1a1a1a] text-black dark:text-white"
-      />
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="6" bind:value={message} required></textarea>
 
-      <label for="message" class="block font-semibold mb-1">Message</label>
-      <textarea
-        id="message"
-        name="message"
-        bind:value={message}
-        required
-        rows="5"
-        class="w-full p-3 rounded border border-black dark:border-white bg-white dark:bg-[#1a1a1a] text-black dark:text-white"
-      ></textarea>
+    <button type="submit" disabled={status === "sending"}>
+      {status === "sending" ? "Sending…" : "Send message"}
+    </button>
 
-      <button
-        type="submit"
-        class="bg-black text-white dark:text-white dark:bg-black px-6 py-3 rounded hover:bg-gray-700  transition"
-      >
-        Send Message
-      </button>
-    </form>
-  </div>
+    {#if status === "sent"}
+      <p class="note" role="status">Thanks, your message was sent. I'll reply by email.</p>
+    {:else if status === "error"}
+      <p class="note error" role="alert">
+        The message couldn't be sent. Please email me directly at mankars130@gmail.com.
+      </p>
+    {/if}
+  </form>
 </section>
+
+<style>
+  .page-title {
+    font-size: 1.8rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .intro {
+    color: var(--muted);
+    margin: 0 0 2rem;
+  }
+
+  form {
+    display: grid;
+    gap: 0.4rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+  }
+
+  label {
+    font-weight: 500;
+    margin-top: 0.8rem;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+
+  button {
+    justify-self: start;
+    margin-top: 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--ink);
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .note {
+    margin: 0.8rem 0 0;
+  }
+
+  .error {
+    color: #b42318;
+  }
+</style>

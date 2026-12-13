@@ -1,19 +1,34 @@
 <script lang="ts">
-    import BlogPost from "$lib/components/BlogPost.svelte";
+    import { marked } from "marked";
+    import { formatDate } from "$lib/utils/blog";
+    import Seo from "$lib/components/Seo.svelte";
     import type { PageData } from "./$types";
 
     export let data: PageData;
+
+    $: html = marked.parse(data.content, { async: false }) as string;
 </script>
 
-<svelte:head>
-    <title>{data.post.title}</title>
-    <meta name="description" content={data.post.description} />
-</svelte:head>
+<Seo title={`${data.post.title} · Prem Mankar`} description={data.post.description} type="article" />
 
-<nav class="mb-8">
-    <a href="/blogs" class="text-gray-600 hover:text-black transition-colors"
-        >← Back to Blog</a
-    >
-</nav>
+<article class="wrap">
+    <p class="meta">{formatDate(data.post.date)} · {data.post.readTime} min read · {data.post.tags.join(" · ")}</p>
+    <h1 class="title">{data.post.title}</h1>
+    <div class="prose-body">
+        {@html html}
+    </div>
+    <p class="back"><a href="/blogs">← All writing</a></p>
+</article>
 
-<BlogPost post={data.post} content={data.content} />
+<style>
+    .title {
+        font-size: 1.9rem;
+        margin: 0.4rem 0 1.5rem;
+    }
+
+    .back {
+        margin-top: 3rem;
+        font-family: var(--font-ui);
+        font-size: 0.95rem;
+    }
+</style>

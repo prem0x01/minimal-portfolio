@@ -23,7 +23,9 @@ export async function getBlogPost(slug: string): Promise<string> {
 }
 
 export function formatDate(date: string): string {
-  return new Date(date).toLocaleDateString('en-US', {
+  // A bare ISO date is parsed as UTC midnight; read it as local midnight so the day never shifts.
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00`) : new Date(date);
+  return d.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'

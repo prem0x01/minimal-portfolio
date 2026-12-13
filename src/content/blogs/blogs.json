@@ -1,5 +1,65 @@
 [
     {
+        "id": "7",
+        "title": "One key per cluster: replacing a shared token with signed requests",
+        "description": "How clusters running in customers' AWS accounts authenticate to a global service: an Ed25519 key that never leaves the cluster's vault, short signed tokens, and revocation in one write.",
+        "date": "2026-12-13",
+        "slug": "one-key-per-cluster",
+        "tags": ["Security", "BYOC", "Vault"],
+        "readTime": 6,
+        "published": true
+    },
+    {
+        "id": "6",
+        "title": "Cache the bytes, not the structs",
+        "description": "Three cache layers in front of ClickHouse for a rates service, and why caching the rendered JSON response took a cache hit from about 30 ms to a few milliseconds. With singleflight and a pre-warmer.",
+        "date": "2026-12-13",
+        "slug": "cache-the-bytes",
+        "tags": ["Go", "Redis", "Performance"],
+        "readTime": 6,
+        "published": true
+    },
+    {
+        "id": "5",
+        "title": "In ClickHouse, insert instead of update",
+        "description": "Why one mutation per row slowed a whole server, how ReplacingMergeTree and deterministic ids replace UPDATE, and moving a window function from read time to write time.",
+        "date": "2026-12-13",
+        "slug": "clickhouse-insert-dont-update",
+        "tags": ["ClickHouse", "Data modelling"],
+        "readTime": 5,
+        "published": true
+    },
+    {
+        "id": "4",
+        "title": "Getting rid of ALLOW FILTERING in ScyllaDB",
+        "description": "A lookup that only worked with ALLOW FILTERING, and the fix: one table per question, written together in a logged batch.",
+        "date": "2026-12-13",
+        "slug": "scylladb-without-allow-filtering",
+        "tags": ["ScyllaDB", "Data modelling"],
+        "readTime": 5,
+        "published": true
+    },
+    {
+        "id": "3",
+        "title": "The confused deputy and the AWS External ID",
+        "description": "Why a cross-account IAM role needs an External ID that the platform issues, and how to check during signup that the customer's role really requires it.",
+        "date": "2026-12-13",
+        "slug": "external-id-confused-deputy",
+        "tags": ["AWS", "IAM", "Security"],
+        "readTime": 4,
+        "published": true
+    },
+    {
+        "id": "2",
+        "title": "Money never goes through float64",
+        "description": "Parsing supplier amounts in Go from the number's text into a decimal, storing them as Decimal(18, 4), and normalising signs and currencies at the edge.",
+        "date": "2026-12-13",
+        "slug": "money-never-float64",
+        "tags": ["Go", "Fintech"],
+        "readTime": 4,
+        "published": true
+    },
+    {
         "id": "1",
         "title": "Concurrency and Parallelism",
         "description": "A  comprehensive guide covering Go's concurrency primitives including goroutines, WaitGroups, data races, atomic operations, mutexes, and channels with practical examples and synchronization techniques.",

@@ -1,54 +1,23 @@
 [
     {
-        "slug": "Blogy",
-        "title": "Blogy",
-        "image": "/assets/test.jpg",
-        "tags": [
-            "SvelteKit",
-            "Markdown",
-            "CMS",
-            "TailwindCSS"
-        ],
-        "description": "A minimal, blazing-fast CMS that lets users manage blog content directly from the browser. Supports live Markdown editing, dynamic route generation, and dark/light theme toggle. Built with SvelteKit, TailwindCSS, and simple JSON-based routing. Ideal for developers who want a no-database, markdown-driven blogging platform.",
-        "link": "https://github.com/prem0x01/Blogy"
+        "slug": "costblame",
+        "title": "costblame",
+        "tagline": "git blame for your cloud bill",
+        "summary": "A self-hosted Go service that traces cloud cost spikes to the deploy, pull request and author that most likely caused them, with an explainable confidence score.",
+        "year": "2026",
+        "tags": ["Go", "SQLite", "Bubble Tea", "AWS Cost Explorer"],
+        "repo": "https://github.com/prem0x01/costblame",
+        "install": "go install github.com/prem0x01/costblame/cmd/costblame@latest",
+        "page": true
     },
     {
-        "slug": "nccmdexe-netcat-go",
-        "title": "ncCmdExe – Netcat Clone with Remote Command Execution",
-        "image": "/assets/logo.png",
-        "tags": [
-            "Go",
-            "Networking",
-            "Security",
-            "CLI"
-        ],
-        "description": "A lightweight Netcat clone built using Golang for secure remote command execution. Enables listening on ports, connecting to remote devices, and executing shell commands remotely. Designed with simplicity, cross-platform support, and powerful networking features for ethical hacking, automation, and DevOps use cases.",
-        "link": "https://github.com/prem0x01/ncCmdExe"
-    },
-    {
-        "slug": "propertyx-android-app",
-        "title": "PropertyX – Smart Real Estate App",
-        "image": "/assets/propertyx.jpg",
-        "tags": [
-            "Android",
-            "Java",
-            "gRPC",
-            "Firebase"
-        ],
-        "description": "A modern Android app for property listings and management. PropertyX allows users to browse, post, and manage real estate with real-time updates using Firebase. The backend server is written in Go using gRPC for efficient communication. Features include authentication, image uploads, agent/buyer roles, and a clean UI.",
-        "link": "https://github.com/prem0x01/PropertyX"
-    },
-    {
-        "slug": "depressionguru",
-        "title": "DepressionGuru – Mental Health Platform",
-        "image": "/assets/depressiongutu.jpg",
-        "tags": [
-            "Python",
-            "Flask",
-            "SQLite",
-            "Mental Health"
-        ],
-        "description": "A supportive web app where users can anonymously share their struggles and receive guidance from others. Built with Flask, SQLite, and a mysterious yet calming UI. Prioritizes privacy and human connection for mental wellness.",
-        "link": "https://github.com/prem0x01/DepressionGuru"
+        "slug": "netcat-tui",
+        "title": "NetCat TUI",
+        "tagline": "netcat with a terminal UI",
+        "summary": "A netcat-style networking tool in Go: TCP/UDP connections, port and service-version scanning, and an interactive terminal UI.",
+        "year": "2025",
+        "tags": ["Go", "Bubble Tea", "TCP/UDP"],
+        "repo": "https://github.com/prem0x01/ncCmdExe",
+        "page": false
     }
 ]

@@ -1,0 +1,39 @@
+<script lang="ts">
+  import { workItems } from "$lib/utils/work";
+</script>
+
+<ul class="work-list">
+  {#each workItems as w}
+    <li>
+      <a href={`/work/${w.slug}`} class="title">{w.title}</a>
+      <p class="summary">{w.summary}</p>
+      <p class="meta">{w.year} · {w.tags.join(" · ")}</p>
+    </li>
+  {/each}
+</ul>
+
+<style>
+  .work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .title {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .summary {
+    margin: 0.3rem 0 0.2rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .meta {
+    margin: 0;
+  }
+</style>
