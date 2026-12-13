@@ -1,25 +1,47 @@
 <script>
-  const endpoint = "https://formsubmit.co/f205c4c12cc1593baddb68a52d666ae9";
+  // FormSubmit form id (an alias for the inbox it delivers to).
+  const formId = "f205c4c12cc1593baddb68a52d666ae9";
+  // Plain form POST (used if JavaScript is off) vs. the JSON endpoint for fetch().
+  const endpoint = `https://formsubmit.co/${formId}`;
+  const ajaxEndpoint = `https://formsubmit.co/ajax/${formId}`;
 
   let name = "";
   let email = "";
   let message = "";
+  let honey = "";
   let status = "idle";
+  let errorDetail = "";
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (honey) return; // filled only by bots
     status = "sending";
+    errorDetail = "";
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(ajaxEndpoint, {
         method: "POST",
-        body: new FormData(event.target)
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio message from ${name}`,
+          _replyto: email,
+          _template: "table",
+          _captcha: "false"
+        })
       });
-      if (!response.ok) throw new Error(String(response.status));
+      const data = await response.json().catch(() => ({}));
+      // FormSubmit answers 200 with success "false" (e.g. form not activated yet), so check the body too.
+      if (!response.ok || String(data.success) !== "true") {
+        throw new Error(data.message || `HTTP ${response.status}`);
+      }
       status = "sent";
       name = "";
       email = "";
       message = "";
     } catch (e) {
+      errorDetail = e instanceof Error ? e.message : "";
       status = "error";
     }
   }
@@ -34,6 +56,7 @@
 
   <form action={endpoint} method="POST" on:submit={handleSubmit}>
     <input type="hidden" name="_captcha" value="false" />
+    <input type="text" name="_honey" bind:value={honey} class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
     <label for="name">Name</label>
     <input id="name" name="name" type="text" autocomplete="name" bind:value={name} required />
@@ -52,7 +75,8 @@
       <p class="note" role="status">Thanks, your message was sent. I'll reply by email.</p>
     {:else if status === "error"}
       <p class="note error" role="alert">
-        The message couldn't be sent. Please email me directly at mankars130@gmail.com.
+        The message couldn't be sent{errorDetail ? ` (${errorDetail})` : ""}. Please email me directly at
+        mankars130@gmail.com.
       </p>
     {/if}
   </form>
@@ -114,6 +138,14 @@
   button:disabled {
     opacity: 0.6;
     cursor: default;
+  }
+
+  .honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
   }
 
   .note {
