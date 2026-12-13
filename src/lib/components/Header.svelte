@@ -7,7 +7,6 @@
   const nav = [
     { href: "/work", label: "Work" },
     { href: "/blogs", label: "Writing" },
-    { href: "/contact", label: "Contact" },
     { href: "/Prem-Mankar-Resume.pdf", label: "Résumé", external: true }
   ];
 

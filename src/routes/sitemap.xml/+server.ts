@@ -10,7 +10,6 @@ export function GET() {
     '/',
     '/work',
     '/blogs',
-    '/contact',
     ...work.map((w) => `/work/${w.slug}`),
     ...projects.filter((p) => p.page).map((p) => `/projects/${p.slug}`),
     ...blogs.filter((b) => b.published).map((b) => `/blogs/${b.slug}`)
