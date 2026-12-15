@@ -10,7 +10,7 @@
             "Cloudflare Workers",
             "Go"
         ],
-        "role": "Helped design the architecture; built the AWS provisioning"
+        "role": "Co-designed the cell architecture; built the AWS provisioning"
     },
     {
         "slug": "clickhouse-under-10ms",

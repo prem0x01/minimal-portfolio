@@ -12,16 +12,20 @@
 
 <section class="wrap intro">
   <div class="bio">
-    <h1>Hi, I'm Prem Mankar.</h1>
+    <h1>Prem Mankar</h1>
+    <p>Hi, I'm Prem. I'm a backend engineer, and I write Go.</p>
     <p>
-      I'm a backend engineer. I write Go, mostly the parts of a fintech platform nobody sees: bank
-      connections, permission checks, and the plumbing that lets customers run us in their own cloud.
-      I currently work at <strong>Droadmap</strong>.
+      I like the parts of software most people never see: databases, infrastructure and security. I'm as
+      curious about how systems break as how they're built.
     </p>
     <p>
-      I like fast queries, boring deploys and systems that are hard to misuse. On the side I build
-      open-source tools, lately <a href="/projects/costblame">costblame</a>, which tells you which deploy
-      blew up your cloud bill.
+      On the side I build open-source tools, like <a href="/projects/costblame">costblame</a>, which tells you
+      which deploy blew up your cloud bill. I also <a href="/blogs">write</a> about what I learn.
+    </p>
+    <p>
+      I work at <strong>Droadmap</strong>, an early-stage fintech. I helped build a
+      <a href="/work/multi-region-byoc">platform that runs inside customers' own AWS accounts</a>, and
+      <a href="/work/clickhouse-under-10ms">cut our slowest queries</a> from 500 ms to under 10 ms.
     </p>
     <p class="links">
       <a href="#work"><strong>See my work ↓</strong></a> ·

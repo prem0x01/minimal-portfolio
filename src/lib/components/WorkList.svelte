@@ -26,6 +26,22 @@
     font-family: var(--font-ui);
     font-weight: 600;
     font-size: 1.05rem;
+    text-decoration: none;
+  }
+
+  .title::after {
+    content: " →";
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .title:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .title:hover::after {
+    opacity: 1;
   }
 
   .role {
