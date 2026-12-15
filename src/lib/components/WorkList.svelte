@@ -6,6 +6,7 @@
   {#each workItems as w}
     <li>
       <a href={`/work/${w.slug}`} class="title">{w.title}</a>
+      <p class="role"><span>My role:</span> {w.role}</p>
       <p class="summary">{w.summary}</p>
       <p class="meta">{w.year} · {w.tags.join(" · ")}</p>
     </li>
@@ -25,6 +26,16 @@
     font-family: var(--font-ui);
     font-weight: 600;
     font-size: 1.05rem;
+  }
+
+  .role {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+  }
+
+  .role span {
+    color: var(--muted);
   }
 
   .summary {

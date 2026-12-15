@@ -10,6 +10,7 @@
 <article class="wrap">
   <p class="meta">Case study · {data.item.year} · {data.item.tags.join(" · ")}</p>
   <h1 class="title">{data.item.title}</h1>
+  <p class="role"><span>My role:</span> {data.item.role}</p>
   <div class="prose-body">
     {@html data.html}
   </div>
@@ -20,6 +21,16 @@
   .title {
     font-size: 1.9rem;
     margin: 0.4rem 0 1.5rem;
+  }
+
+  .role {
+    margin: -0.75rem 0 1.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+  }
+
+  .role span {
+    color: var(--muted);
   }
 
   .back {

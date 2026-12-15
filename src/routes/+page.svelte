@@ -12,20 +12,19 @@
 
 <section class="wrap intro">
   <div class="bio">
-    <h1>Backend engineer building fintech infrastructure in Go.</h1>
+    <h1>Hi, I'm Prem Mankar.</h1>
     <p>
-      I'm Prem. I work at <strong>Droadmap</strong>, an early-stage fintech, as one of four backend engineers.
-      I worked on the platform's move to a multi-region architecture where enterprise customers run the product
-      in their own AWS accounts and built its AWS provisioning, integrated six banks including JPMorgan, SVB and
-      Banking Circle, and built the service that checks permissions on every API request.
+      I'm a backend engineer. I write Go, mostly the parts of a fintech platform nobody sees: bank
+      connections, permission checks, and the plumbing that lets customers run us in their own cloud.
+      I currently work at <strong>Droadmap</strong>.
     </p>
     <p>
-      I care about systems that are fast and hard to misuse: analytics that answer in under 10 ms, secrets that
-      never sit in plain text, and tenants that can never see each other's data. Outside work I build open-source
-      tools in Go, most recently <a href="/projects/costblame">costblame</a>, which traces cloud cost spikes to
-      the deploy that caused them.
+      I like fast queries, boring deploys and systems that are hard to misuse. On the side I build
+      open-source tools, lately <a href="/projects/costblame">costblame</a>, which tells you which deploy
+      blew up your cloud bill.
     </p>
     <p class="links">
+      <a href="#work"><strong>See my work ↓</strong></a> ·
       <a href="/Prem-Mankar-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> ·
       <a href="https://github.com/prem0x01" target="_blank" rel="noopener noreferrer">GitHub</a> ·
       <a href="https://linkedin.com/in/prem0x01" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
@@ -34,7 +33,7 @@
   </div>
 </section>
 
-<section class="wrap block">
+<section class="wrap block" id="work">
   <h2>Work</h2>
   <WorkList />
 </section>
@@ -81,8 +80,8 @@
   }
 
   h1 {
-    font-size: 1.7rem;
-    margin: 0 0 1.25rem;
+    font-size: 1.9rem;
+    margin: 0 0 1rem;
   }
 
   .bio p {

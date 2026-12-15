@@ -4,27 +4,48 @@
         "title": "A multi-region platform where customers bring their own cloud",
         "summary": "Splitting one deployment into a control plane and isolated cells, one per region and one per enterprise customer's AWS account, with data residency and no shared secrets.",
         "year": "2026",
-        "tags": ["Architecture", "AWS", "Cloudflare Workers", "Go"]
+        "tags": [
+            "Architecture",
+            "AWS",
+            "Cloudflare Workers",
+            "Go"
+        ],
+        "role": "Helped design the architecture; built the AWS provisioning"
     },
     {
         "slug": "clickhouse-under-10ms",
         "title": "Spend analytics under 10 ms in ClickHouse",
         "summary": "Why transaction queries took 70–500 ms, and the write-time design that answers dashboards, lists and totals in 3–8 ms on 5M rows.",
         "year": "2026",
-        "tags": ["ClickHouse", "Performance", "Go"]
+        "tags": [
+            "ClickHouse",
+            "Performance",
+            "Go"
+        ],
+        "role": "Designed and built the spend data store"
     },
     {
         "slug": "bank-integrations",
         "title": "One API in front of six banks",
         "summary": "Hiding REST, SOAP and custom bank protocols behind one model, with encrypted credentials, idempotent ingestion and per-tenant event streams.",
         "year": "2026",
-        "tags": ["Go", "HashiCorp Vault", "Apache Pulsar"]
+        "tags": [
+            "Go",
+            "HashiCorp Vault",
+            "Apache Pulsar"
+        ],
+        "role": "Built the bank integration service"
     },
     {
         "slug": "authorization-spicedb",
         "title": "Authorization on every request with SpiceDB",
         "summary": "A central permission service behind the API gateway, built on the Google Zanzibar model, and tenant onboarding reduced to one API call.",
         "year": "2026",
-        "tags": ["SpiceDB", "OAuth 2.0 / OIDC", "API gateway"]
+        "tags": [
+            "SpiceDB",
+            "OAuth 2.0 / OIDC",
+            "API gateway"
+        ],
+        "role": "Built the permission service; owned the API gateway layer"
     }
 ]
