@@ -12,7 +12,7 @@
 
 <section class="wrap intro">
   <div class="bio">
-    <h1>Prem Mankar</h1>
+    <h1 class="visually-hidden">Prem Mankar</h1>
     <p>Hi, I'm Prem. I'm a backend engineer, and I write Go.</p>
     <p>
       I like the parts of software most people never see: databases, infrastructure and security. I'm as
@@ -81,6 +81,15 @@
   .bio {
     flex: 1;
     min-width: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   h1 {
